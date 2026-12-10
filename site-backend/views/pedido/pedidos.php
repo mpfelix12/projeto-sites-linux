@@ -14,7 +14,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['ac
     $quantidade  = isset($_POST['quantidade']) ? (int) $_POST['quantidade'] : 0;
     $valor_total = isset($_POST['valor_total']) ? (float) $_POST['valor_total'] : 0.0;
 
-    // VALIDAÇÃO
     if ($nome === '') die("Informe o nome do pedido.");
     if ($produto_id <= 0) die("Selecione um produto válido.");
     if (!$data_pedido) die("Informe a data do pedido.");
@@ -63,56 +62,45 @@ while ($p = $produtos_result->fetch_assoc()) {
     <title>Pedidos - LojaInfoWeb</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <style>
         body {
             background-color: #f4f5ff;
             font-family: Arial, sans-serif;
         }
-
         .navbar {
             background-color: #57df8b;
         }
-
         .navbar-brand {
             font-size: 24px;
             font-weight: bold;
         }
-
         .container-principal {
             max-width: 1100px;
         }
-
         .titulo {
             color: #57df8b;
             font-weight: bold;
         }
-
         .card {
             border: none;
             border-radius: 14px;
         }
-
         .table {
             background-color: white;
         }
-
         .table thead {
             background-color: #447758;
             color: white;
         }
-
         .btn-salvar {
             background-color: #447758;
             color: white;
             border: none;
         }
-
         .btn-salvar:hover {
             background-color: #355e45;
             color: white;
         }
-
         footer {
             background-color: #f16f3b;
             color: white;
@@ -121,13 +109,11 @@ while ($p = $produtos_result->fetch_assoc()) {
         }
     </style>
 </head>
-
 <body class="d-flex flex-column min-vh-100">
 
     <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
         <div class="container container-principal">
             <a class="navbar-brand" href="../../../site-frontend/index.php">🛒 LojaInfoWeb</a>
-
             <div class="navbar-nav ms-auto">
                 <a class="nav-link" href="../../../site-frontend/index.php">Início</a>
                 <a class="nav-link" href="../produto/produtos.php">Produtos</a>
@@ -138,11 +124,9 @@ while ($p = $produtos_result->fetch_assoc()) {
 
     <main class="container container-principal my-auto py-4">
         <div class="card shadow-sm p-4">
-
             <h1 class="titulo mb-3">Gerenciar Pedidos</h1>
             <p class="text-muted mb-4">Registre novos pedidos ou acompanhe as movimentações cadastradas.</p>
 
-            <!-- MENSAGENS -->
             <?php if (isset($_GET['excluido'])): ?>
                 <div class="alert alert-success">✅ Pedido excluído com sucesso.</div>
             <?php endif; ?>
@@ -150,45 +134,36 @@ while ($p = $produtos_result->fetch_assoc()) {
                 <div class="alert alert-success">✅ Pedido cadastrado com sucesso.</div>
             <?php endif; ?>
 
-            <!-- FORM ADICIONAR PEDIDO -->
             <div class="card bg-light mb-4">
                 <div class="card-body">
                     <h5 class="card-title mb-3" style="color: #447758; font-weight: bold;">Adicionar Pedido</h5>
                     <form method="post" class="row g-3">
                         <input type="hidden" name="acao" value="adicionar">
-
                         <div class="col-md-6">
                             <label class="form-label">Nome do Pedido</label>
                             <input type="text" name="nome" class="form-control" required>
                         </div>
-
                         <div class="col-md-6">
                             <label class="form-label">Produto</label>
                             <select name="produto_id" class="form-select" required>
                                 <option value="">Selecione um produto</option>
                                 <?php foreach ($produtos as $p): ?>
-                                    <option value="<?= $p['id'] ?>">
-                                        <?= htmlspecialchars($p['nome']) ?>
-                                    </option>
+                                    <option value="<?= $p['id'] ?>"><?= htmlspecialchars($p['nome']) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
-
                         <div class="col-md-4">
                             <label class="form-label">Data do Pedido</label>
                             <input type="date" name="data_pedido" class="form-control" required>
                         </div>
-
                         <div class="col-md-4">
                             <label class="form-label">Quantidade</label>
                             <input type="number" name="quantidade" class="form-control" min="1" required>
                         </div>
-
                         <div class="col-md-4">
                             <label class="form-label">Valor Total (R$)</label>
                             <input type="number" step="0.01" name="valor_total" class="form-control" min="0.01" required>
                         </div>
-
                         <div class="col-12">
                             <button class="btn btn-salvar">Salvar Pedido</button>
                         </div>
@@ -196,7 +171,6 @@ while ($p = $produtos_result->fetch_assoc()) {
                 </div>
             </div>
 
-            <!-- TABELA DE PEDIDOS -->
             <div class="table-responsive">
                 <table class="table table-bordered table-hover align-middle mb-0">
                     <thead>
@@ -233,14 +207,11 @@ while ($p = $produtos_result->fetch_assoc()) {
                     </tbody>
                 </table>
             </div>
-
         </div>
     </main>
 
     <footer class="mt-auto">
-        <p class="mb-0">
-            LojaInfoWeb © 2026 - Sistema de Controle de Estoque
-        </p>
+        <p class="mb-0">LojaInfoWeb © 2026 - Sistema de Controle de Estoque</p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
