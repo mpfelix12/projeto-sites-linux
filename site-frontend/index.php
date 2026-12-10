@@ -5,60 +5,142 @@
     <title>Controle LojaInfoWeb</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+     <style>
+        body {
+            background-color: #f4f5ff;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background-color: #57df8b;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+        }
+
+        .titulo {
+            color: #57df8b;
+            font-weight: bold;
+        }
+
+        .card {
+            border: none;
+            border-radius: 14px;
+        }
+
+        .table {
+            background-color: white;
+        }
+
+        .table thead {
+            background-color: #447758;
+            color: white;
+        }
+
+        footer {
+            background-color: #f16f3b;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+
 </head>
+
 <body>
 
-<div class="container mt-5">
-    <h1 class="mb-4">LojaInfoWeb - Controle de estoque</h1>
+     <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">🛒 LojaInfoWeb</a>
 
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>Produto ID</th>
-                <th>Data do Pedido</th>
-                <th>Quantidade</th>
-                <th>Valor Total</th>
-            </tr>
-        </thead>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link active" href="#">Início</a>
+                <a class="nav-link" href="../site-backend/views/produto/produtos.php">Produtos</a>
+                <a class="nav-link" href="../site-backend/views/pedido/pedidos.php">Pedidos</a>
+            </div>
+        </div>
+    </nav>
 
-        <tbody>
-        <?php
-        ini_set('display_errors', 1);
-        ini_set('display_startup_errors', 1);
-        error_reporting(E_ALL);
+  <div class="container mt-5">
 
-        include '../site-backend/db.php';
+        <div class="card shadow-sm p-4">
 
-        $sql = "SELECT * FROM Pedido";
-        $result = mysqli_query($connect, $sql);
+            <h1 class="titulo mb-4">
+                LojaInfoWeb - Controle de Estoque
+            </h1>
 
-        if (!$result) {
-            die("Erro na query: " . mysqli_error($connect));
-        }
+            <p class="text-muted">
+                Acompanhe os pedidos cadastrados no sistema.
+            </p>
 
-        if (mysqli_num_rows($result) > 0) {
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
 
-            while ($row = mysqli_fetch_assoc($result)) {
-                echo "<tr>";
-                echo "<td>" . htmlspecialchars($row['id']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['nome']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['produto_id']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['data_pedido']) . "</td>";
-                echo "<td>" . htmlspecialchars($row['quantidade']) . "</td>";
-                echo "<td>R$ " . htmlspecialchars($row['valor_total']) . "</td>";
-                echo "</tr>";
-            }
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Produto ID</th>
+                            <th>Data do Pedido</th>
+                            <th>Quantidade</th>
+                            <th>Valor Total</th>
+                        </tr>
+                    </thead>
 
-        } else {
-            echo "<tr><td colspan='6'>Nenhum pedido encontrado.</td></tr>";
-        }
-        ?>
-        </tbody>
-    </table>
-</div>
+                    <tbody>
+                    <?php
+                    ini_set('display_errors', 1);
+                    ini_set('display_startup_errors', 1);
+                    error_reporting(E_ALL);
 
+                    include '../site-backend/db.php';
+
+                    $sql = "SELECT * FROM Pedido";
+                    $result = mysqli_query($connect, $sql);
+
+                    if (!$result) {
+                        die("Erro na query: " . mysqli_error($connect));
+                    }
+
+                    if (mysqli_num_rows($result) > 0) {
+
+                        while ($row = mysqli_fetch_assoc($result)) {
+                            echo "<tr>";
+                            echo "<td>" . htmlspecialchars($row['id']) . "</td>";
+                            echo "<td>" . htmlspecialchars($row['nome']) . "</td>";
+                            echo "<td>" . htmlspecialchars($row['produto_id']) . "</td>";
+                            echo "<td>" . htmlspecialchars($row['data_pedido']) . "</td>";
+                            echo "<td>" . htmlspecialchars($row['quantidade']) . "</td>";
+                            echo "<td>R$ " . htmlspecialchars($row['valor_total']) . "</td>";
+                            echo "</tr>";
+                        }
+
+                    } else {
+                        echo "<tr><td colspan='6'>Nenhum pedido encontrado.</td></tr>";
+                    }
+                    ?>
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="mb-0">
+            LojaInfoWeb © 2026 - Sistema de Controle de Estoque
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
 ¨¨¨¨¨
