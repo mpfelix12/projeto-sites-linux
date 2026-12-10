@@ -1,3 +1,4 @@
+cat << 'EOF' > site-frontend/index.php
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -13,7 +14,7 @@
         }
 
         .navbar {
-            background-color: #6f42c1;
+            background-color: #57df8b;
         }
 
         .navbar-brand {
@@ -26,7 +27,7 @@
         }
 
         .titulo {
-            color: #6f42c1;
+            color: #57df8b;
             font-weight: bold;
         }
 
@@ -40,7 +41,7 @@
         }
 
         .table thead {
-            background-color: #59359a;
+            background-color: #447758;
             color: white;
         }
 
@@ -134,3 +135,4 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+EOF
