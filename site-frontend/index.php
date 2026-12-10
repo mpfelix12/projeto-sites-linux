@@ -1,19 +1,19 @@
-<!¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨¨DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <title>Controle LojaInfoWeb</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-     <style>
+    <style>
         body {
             background-color: #f4f5ff;
             font-family: Arial, sans-serif;
         }
 
         .navbar {
-            background-color: #57df8b;
+            background-color: #6f42c1;
         }
 
         .navbar-brand {
@@ -21,12 +21,12 @@
             font-weight: bold;
         }
 
-        .container {
+        .container-principal {
             max-width: 1100px;
         }
 
         .titulo {
-            color: #57df8b;
+            color: #6f42c1;
             font-weight: bold;
         }
 
@@ -40,7 +40,7 @@
         }
 
         .table thead {
-            background-color: #447758;
+            background-color: #59359a;
             color: white;
         }
 
@@ -49,16 +49,14 @@
             color: white;
             padding: 18px;
             text-align: center;
-            margin-top: 40px;
         }
     </style>
-
 </head>
 
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-     <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container container-principal">
             <a class="navbar-brand" href="#">🛒 LojaInfoWeb</a>
 
             <div class="navbar-nav ms-auto">
@@ -69,21 +67,18 @@
         </div>
     </nav>
 
-  <div class="container mt-5">
-
+    <main class="container container-principal my-auto py-4">
         <div class="card shadow-sm p-4">
-
-            <h1 class="titulo mb-4">
+            <h1 class="titulo mb-3">
                 LojaInfoWeb - Controle de Estoque
             </h1>
 
-            <p class="text-muted">
+            <p class="text-muted mb-4">
                 Acompanhe os pedidos cadastrados no sistema.
             </p>
 
             <div class="table-responsive">
-                <table class="table table-bordered table-hover align-middle">
-
+                <table class="table table-bordered table-hover align-middle mb-0">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -94,7 +89,6 @@
                             <th>Valor Total</th>
                         </tr>
                     </thead>
-
                     <tbody>
                     <?php
                     ini_set('display_errors', 1);
@@ -111,7 +105,6 @@
                     }
 
                     if (mysqli_num_rows($result) > 0) {
-
                         while ($row = mysqli_fetch_assoc($result)) {
                             echo "<tr>";
                             echo "<td>" . htmlspecialchars($row['id']) . "</td>";
@@ -122,19 +115,17 @@
                             echo "<td>R$ " . htmlspecialchars($row['valor_total']) . "</td>";
                             echo "</tr>";
                         }
-
                     } else {
-                        echo "<tr><td colspan='6'>Nenhum pedido encontrado.</td></tr>";
+                        echo "<tr><td colspan='6' class='text-center'>Nenhum pedido encontrado.</td></tr>";
                     }
                     ?>
                     </tbody>
-
                 </table>
             </div>
         </div>
-    </div>
+    </main>
 
-    <footer>
+    <footer class="mt-auto">
         <p class="mb-0">
             LojaInfoWeb © 2026 - Sistema de Controle de Estoque
         </p>
@@ -143,5 +134,3 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-¨¨¨¨¨
-"
