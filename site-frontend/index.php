@@ -40,7 +40,7 @@
         }
 
         .table thead {
-            background-color: #1f6b2c;
+            background-color: #b589f0;
             color: white;
         }
 

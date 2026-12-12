@@ -35,43 +35,43 @@ $result = $connect->query("SELECT * FROM Produto");
             font-family: Arial, sans-serif;
         }
         .navbar {
-            background-color: #57df8b;
+            background-color: #b589f0;
         }
         .navbar-brand {
-            font-size: 24px;
+            font-size: 30px;
             font-weight: bold;
         }
         .container-principal {
             max-width: 1100px;
         }
         .titulo {
-            color: #57df8b;
+            color: #b589f0;
             font-weight: bold;
         }
         .card {
             border: none;
-            border-radius: 14px;
+            border-radius: 20px;
         }
         .table {
             background-color: white;
         }
         .table thead {
-            background-color: #447758;
+            background-color: #b589f0;
             color: white;
         }
         .btn-salvar {
-            background-color: #447758;
+            background-color: #b589f0;
             color: white;
             border: none;
         }
         .btn-salvar:hover {
-            background-color: #355e45;
+            background-color: #b589f0;
             color: white;
         }
         footer {
-            background-color: #f16f3b;
+            background-color: #b589f0;
             color: white;
-            padding: 18px;
+            padding: 20px;
             text-align: center;
         }
     </style>
