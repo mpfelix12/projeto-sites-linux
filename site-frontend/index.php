@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Controle LojaInfoWeb</title>
+    <title>Cantina IFRN - Controle de Pedidos</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -13,11 +13,11 @@
         }
 
         .navbar {
-            background-color: #57df8b;
+            background-color: #b589f0;
         }
 
         .navbar-brand {
-            font-size: 24px;
+            font-size: 30px;
             font-weight: bold;
         }
 
@@ -26,13 +26,13 @@
         }
 
         .titulo {
-            color: #57df8b;
+            color: #b589f0;
             font-weight: bold;
         }
 
         .card {
             border: none;
-            border-radius: 14px;
+            border-radius: 20px;
         }
 
         .table {
@@ -40,14 +40,14 @@
         }
 
         .table thead {
-            background-color: #447758;
+            background-color: #1f6b2c;
             color: white;
         }
 
         footer {
-            background-color: #f16f3b;
+            background-color: #915dd4;
             color: white;
-            padding: 18px;
+            padding: 20px;
             text-align: center;
         }
     </style>
@@ -57,11 +57,11 @@
 
     <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
         <div class="container container-principal">
-            <a class="navbar-brand" href="#">🛒 LojaInfoWeb</a>
+            <a class="navbar-brand" href="#">🥪 Cantina IFRN</a>
 
             <div class="navbar-nav ms-auto">
                 <a class="nav-link active" href="#">Início</a>
-                <a class="nav-link" href="../site-backend/views/produto/produtos.php">Produtos</a>
+                <a class="nav-link" href="../site-backend/views/produto/produtos.php">Cardápio</a>
                 <a class="nav-link" href="../site-backend/views/pedido/pedidos.php">Pedidos</a>
             </div>
         </div>
@@ -70,11 +70,11 @@
     <main class="container container-principal my-auto py-4">
         <div class="card shadow-sm p-4">
             <h1 class="titulo mb-3">
-                LojaInfoWeb - Controle de Estoque
+                Cantina IFRN - Controle de Pedidos
             </h1>
 
             <p class="text-muted mb-4">
-                Acompanhe os pedidos cadastrados no sistema.
+                Acompanhe os pedidos e lanches registrados no sistema da cantina.
             </p>
 
             <div class="table-responsive">
@@ -82,8 +82,8 @@
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>Nome</th>
-                            <th>Produto ID</th>
+                            <th>Descrição do Pedido</th>
+                            <th>Item ID</th>
                             <th>Data do Pedido</th>
                             <th>Quantidade</th>
                             <th>Valor Total</th>
@@ -112,7 +112,7 @@
                             echo "<td>" . htmlspecialchars($row['produto_id']) . "</td>";
                             echo "<td>" . htmlspecialchars($row['data_pedido']) . "</td>";
                             echo "<td>" . htmlspecialchars($row['quantidade']) . "</td>";
-                            echo "<td>R$ " . htmlspecialchars($row['valor_total']) . "</td>";
+                            echo "<td>R$ " . number_format((float)$row['valor_total'], 2, ',', '.') . "</td>";
                             echo "</tr>";
                         }
                     } else {
@@ -127,11 +127,10 @@
 
     <footer class="mt-auto">
         <p class="mb-0">
-            LojaInfoWeb © 2026 - Sistema de Controle de Estoque
+            Cantina IFRN © 2026 - Sistema de Gestão de Lanches e Pedidos
         </p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-
