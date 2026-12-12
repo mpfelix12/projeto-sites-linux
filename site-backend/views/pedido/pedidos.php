@@ -1,219 +1,166 @@
 <?php
 include '../../db.php';
 
-// Verifica banco de dados correto
-$database = $connect->query("SELECT DATABASE()")->fetch_row()[0];
-if ($database !== 'loja_db') {
-    die("Erro: Conectado no banco errado: $database");
-}
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'adicionar') {
-    $nome        = trim($_POST['nome'] ?? '');
-    $produto_id  = isset($_POST['produto_id']) ? (int) $_POST['produto_id'] : 0;
-    $data_pedido = $_POST['data_pedido'] ?? '';
-    $quantidade  = isset($_POST['quantidade']) ? (int) $_POST['quantidade'] : 0;
-    $valor_total = isset($_POST['valor_total']) ? (float) $_POST['valor_total'] : 0.0;
-
-    if ($nome === '') die("Informe o nome do pedido.");
-    if ($produto_id <= 0) die("Selecione um produto válido.");
-    if (!$data_pedido) die("Informe a data do pedido.");
-    if ($quantidade <= 0) die("Informe uma quantidade válida.");
-    if ($valor_total <= 0) die("Informe um valor total válido.");
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $produto_id  = $_POST['produto_id'];
+    $data_pedido = $_POST['data_pedido'];
+    $quantidade  = $_POST['quantidade'];
+    $valor_total = $_POST['valor_total'];
 
     $stmt = $connect->prepare("
-        INSERT INTO Pedido (nome, produto_id, data_pedido, quantidade, valor_total)
-        VALUES (?, ?, ?, ?, ?)
+        INSERT INTO Pedido (produto_id, data_pedido, quantidade, valor_total)
+        VALUES (?, ?, ?, ?)
     ");
-    $stmt->bind_param("sisid", $nome, $produto_id, $data_pedido, $quantidade, $valor_total);
+    $stmt->bind_param("isid", $produto_id, $data_pedido, $quantidade, $valor_total);
     $stmt->execute();
 
-    header("Location: pedidos.php?criado=1");
+    header("Location: pedidos.php?sucesso=1");
     exit;
 }
 
-if (isset($_GET['excluir_id'])) {
-    $id = (int) $_GET['excluir_id'];
-    if ($id > 0) {
-        $stmt = $connect->prepare("DELETE FROM Pedido WHERE id=?");
-        $stmt->bind_param("i", $id);
-        $stmt->execute();
-        header("Location: pedidos.php?excluido=1");
-        exit;
-    }
-}
-
-$result = $connect->query("
-    SELECT Pedido.*, Produto.nome AS nome_produto
+$produtos = $connect->query("SELECT * FROM Produto ORDER BY nome ASC");
+$pedidos  = $connect->query("
+    SELECT Pedido.*, Produto.nome AS produto_nome
     FROM Pedido
-    JOIN Produto ON Pedido.produto_id = Produto.id
-    ORDER BY Pedido.data_pedido DESC
+    LEFT JOIN Produto ON Pedido.produto_id = Produto.id
+    ORDER BY Pedido.id DESC
 ");
-
-$produtos_result = $connect->query("SELECT * FROM Produto ORDER BY nome ASC");
-$produtos = [];
-while ($p = $produtos_result->fetch_assoc()) {
-    $produtos[] = $p;
-}
 ?>
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Pedidos - LojaInfoWeb</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cantina IFRN - Gerenciar Pedidos</title>
     <style>
-        body {
-            background-color: #f4f5ff;
-            font-family: Arial, sans-serif;
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #eef0f8; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+        header {
+            background-color: #9b72f2; color: #fff; padding: 16px 10%;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
         }
-        .navbar {
-            background-color: #b589f0;
+        header .logo { font-size: 1.4rem; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+        header nav a { color: #fff; text-decoration: none; margin-left: 20px; font-size: 0.95rem; opacity: 0.9; }
+        header nav a:hover, header nav a.ativo { opacity: 1; font-weight: bold; text-decoration: underline; }
+        .container {
+            max-width: 1000px; width: 92%; margin: 45px auto; background: #fff;
+            padding: 36px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); flex: 1;
         }
-        .navbar-brand {
-            font-size: 30px;
-            font-weight: bold;
+        h2 { color: #9b72f2; font-size: 1.8rem; margin-bottom: 6px; }
+        p.subtitulo { color: #666; font-size: 0.95rem; margin-bottom: 24px; }
+        .card-form { background: #f8f9fc; padding: 22px; border-radius: 12px; border: 1px solid #e4e7f2; margin-bottom: 28px; }
+        .card-form h3 { color: #7c52d8; font-size: 1.15rem; margin-bottom: 16px; }
+        .grid-form { display: grid; grid-template-columns: 2fr 1.2fr 0.8fr 1fr auto; gap: 12px; align-items: end; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; color: #444; font-size: 0.88rem; }
+        select, input {
+            width: 100%; padding: 10px 12px; border: 1px solid #d5d9e8;
+            border-radius: 8px; font-size: 0.95rem; background: #fff;
         }
-        .container-principal {
-            max-width: 1100px;
+        select:focus, input:focus { outline: none; border-color: #9b72f2; }
+        .btn {
+            padding: 10px 18px; border: none; border-radius: 8px; font-size: 0.9rem;
+            font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block;
         }
-        .titulo {
-            color: #57df8b;
-            font-weight: bold;
-        }
-        .card {
-            border: none;
-            border-radius: 20px;
-        }
-        .table {
-            background-color: white;
-        }
-        .table thead {
-            background-color: #b589f0;
-            color: white;
-        }
-        .btn-salvar {
-            background-color: #b589f0;
-            color: white;
-            border: none;
-        }
-        .btn-salvar:hover {
-            background-color: #b589f0;
-            color: white;
-        }
+        .btn-primary { background-color: #9b72f2; color: #fff; }
+        .btn-primary:hover { background-color: #8458e4; }
+        .btn-edit { background-color: #f4b400; color: #222; padding: 6px 12px; font-size: 0.85rem; }
+        .btn-del { background-color: #e04f5f; color: #fff; padding: 6px 12px; font-size: 0.85rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px 14px; border: 1px solid #e4e7f2; text-align: left; font-size: 0.95rem; }
+        th { background-color: #f8f9fc; color: #333; font-weight: 700; }
+        tr:hover { background-color: #fafafe; }
         footer {
-            background-color: #b589f0;
-            color: white;
-            padding: 20px;
-            text-align: center;
+            background-color: #9b72f2; color: #fff; text-align: center;
+            padding: 14px; font-size: 0.88rem; margin-top: auto;
         }
+        @media (max-width: 768px) { .grid-form { grid-template-columns: 1fr; } }
     </style>
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body>
+    <header>
+        <div class="logo">🥪 Cantina IFRN</div>
+        <nav>
+            <a href="../../../site-frontend/index.php">Início</a>
+            <a href="../produto/produtos.php">Cardápio</a>
+            <a href="pedidos.php" class="ativo">Pedidos</a>
+        </nav>
+    </header>
 
-    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
-        <div class="container container-principal">
-            <a class="navbar-brand" href="../../../site-frontend/index.php">🛒 LojaInfoWeb</a>
-            <div class="navbar-nav ms-auto">
-                <a class="nav-link" href="../../../site-frontend/index.php">Início</a>
-                <a class="nav-link" href="../produto/produtos.php">Produtos</a>
-                <a class="nav-link active" href="pedidos.php">Pedidos</a>
-            </div>
-        </div>
-    </nav>
+    <div class="container">
+        <h2>Gerenciar Pedidos</h2>
+        <p class="subtitulo">Registe novos pedidos ou acompanhe os lanches solicitados na cantina.</p>
 
-    <main class="container container-principal my-auto py-4">
-        <div class="card shadow-sm p-4">
-            <h1 class="titulo mb-3">Gerenciar Pedidos</h1>
-            <p class="text-muted mb-4">Registre novos pedidos ou acompanhe as movimentações cadastradas.</p>
-
-            <?php if (isset($_GET['excluido'])): ?>
-                <div class="alert alert-success">✅ Pedido excluído com sucesso.</div>
-            <?php endif; ?>
-            <?php if (isset($_GET['criado'])): ?>
-                <div class="alert alert-success">✅ Pedido cadastrado com sucesso.</div>
-            <?php endif; ?>
-
-            <div class="card bg-light mb-4">
-                <div class="card-body">
-                    <h5 class="card-title mb-3" style="color: #447758; font-weight: bold;">Adicionar Pedido</h5>
-                    <form method="post" class="row g-3">
-                        <input type="hidden" name="acao" value="adicionar">
-                        <div class="col-md-6">
-                            <label class="form-label">Nome do Pedido</label>
-                            <input type="text" name="nome" class="form-control" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Produto</label>
-                            <select name="produto_id" class="form-select" required>
-                                <option value="">Selecione um produto</option>
-                                <?php foreach ($produtos as $p): ?>
-                                    <option value="<?= $p['id'] ?>"><?= htmlspecialchars($p['nome']) ?></option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Data do Pedido</label>
-                            <input type="date" name="data_pedido" class="form-control" required>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Quantidade</label>
-                            <input type="number" name="quantidade" class="form-control" min="1" required>
-                        </div>
-                        <div class="col-md-4">
-                            <label class="form-label">Valor Total (R$)</label>
-                            <input type="number" step="0.01" name="valor_total" class="form-control" min="0.01" required>
-                        </div>
-                        <div class="col-12">
-                            <button class="btn btn-salvar">Salvar Pedido</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-
-            <div class="table-responsive">
-                <table class="table table-bordered table-hover align-middle mb-0">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nome</th>
-                            <th>Produto</th>
-                            <th>Data</th>
-                            <th>Quantidade</th>
-                            <th>Valor Total</th>
-                            <th style="width: 180px;">Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    <?php if ($result->num_rows > 0): ?>
-                        <?php while ($row = $result->fetch_assoc()): ?>
-                            <tr>
-                                <td><?= $row['id'] ?></td>
-                                <td><?= htmlspecialchars($row['nome']) ?></td>
-                                <td><?= htmlspecialchars($row['nome_produto']) ?></td>
-                                <td><?= $row['data_pedido'] ?></td>
-                                <td><?= $row['quantidade'] ?></td>
-                                <td>R$ <?= number_format($row['valor_total'], 2, ',', '.') ?></td>
-                                <td>
-                                    <a href="editar-pedido.php?id=<?= $row['id'] ?>" class="btn btn-warning btn-sm">Editar</a>
-                                    <a href="?excluir_id=<?= $row['id'] ?>" class="btn btn-danger btn-sm"
-                                       onclick="return confirm('Deseja realmente excluir este pedido?')">Excluir</a>
-                                </td>
-                            </tr>
+        <div class="card-form">
+            <h3>Novo Pedido</h3>
+            <form method="post" class="grid-form">
+                <div>
+                    <label for="produto_id">Produto</label>
+                    <select id="produto_id" name="produto_id" required onchange="calcularTotal()">
+                        <option value="" data-preco="0">Selecione um lanche...</option>
+                        <?php while ($p = $produtos->fetch_assoc()): ?>
+                            <option value="<?= $p['id'] ?>" data-preco="<?= $p['valor_produto'] ?>">
+                                <?= htmlspecialchars($p['nome']) ?> (R$ <?= number_format($p['valor_produto'], 2, ',', '.') ?>)
+                            </option>
                         <?php endwhile; ?>
-                    <?php else: ?>
-                        <tr><td colspan="7" class="text-center">Nenhum pedido cadastrado.</td></tr>
-                    <?php endif; ?>
-                    </tbody>
-                </table>
-            </div>
+                    </select>
+                </div>
+                <div>
+                    <label for="data_pedido">Data</label>
+                    <input type="date" id="data_pedido" name="data_pedido" value="<?= date('Y-m-d') ?>" required>
+                </div>
+                <div>
+                    <label for="quantidade">Qtd.</label>
+                    <input type="number" id="quantidade" name="quantidade" min="1" value="1" required oninput="calcularTotal()">
+                </div>
+                <div>
+                    <label for="valor_total">Total (R$)</label>
+                    <input type="number" step="0.01" id="valor_total" name="valor_total" required readonly>
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
         </div>
-    </main>
 
-    <footer class="mt-auto">
-        <p class="mb-0">LojaInfoWeb © 2026 - Sistema de Controle de Estoque</p>
-    </footer>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Produto</th>
+                    <th>Data do Pedido</th>
+                    <th>Quantidade</th>
+                    <th>Valor Total</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php while ($row = $pedidos->fetch_assoc()): ?>
+                    <tr>
+                        <td><?= $row['id'] ?></td>
+                        <td><?= htmlspecialchars($row['produto_nome'] ?? 'Item #' . $row['produto_id']) ?></td>
+                        <td><?= htmlspecialchars($row['data_pedido']) ?></td>
+                        <td><?= $row['quantidade'] ?></td>
+                        <td>R$ <?= number_format($row['valor_total'], 2, ',', '.') ?></td>
+                        <td>
+                            <a href="editar_pedido.php?id=<?= $row['id'] ?>" class="btn btn-edit">Editar</a>
+                            <a href="excluir_pedido.php?id=<?= $row['id'] ?>" class="btn btn-del" onclick="return confirm('Excluir este pedido?')">Excluir</a>
+                        </td>
+                    </tr>
+                <?php endwhile; ?>
+            </tbody>
+        </table>
+    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <footer>Cantina IFRN © 2026 - Sistema de Gestão de Lanches e Pedidos</footer>
+
+    <script>
+        function calcularTotal() {
+            const select = document.getElementById('produto_id');
+            const preco = parseFloat(select.options[select.selectedIndex].getAttribute('data-preco')) || 0;
+            const qtd = parseInt(document.getElementById('quantidade').value) || 0;
+            document.getElementById('valor_total').value = (preco * qtd).toFixed(2);
+        }
+    </script>
 </body>
 </html>
