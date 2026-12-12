@@ -74,9 +74,9 @@ $produtos = $connect->query("SELECT * FROM Produto ORDER BY id ASC");
     <header>
         <div class="logo">🥪 Cantina IFRN</div>
         <nav>
-            <a href="../../../site-frontend/index.php">Início</a>
-            <a href="produtos.php" class="ativo">Cardápio</a>
-            <a href="../pedido/pedidos.php">Pedidos</a>
+            <a href="/cantinaifrn.com/site-frontend/index.php">Início</a>
+            <a href="/cantinaifrn.com/site-backend/views/produto/produtos.php">Cardápio</a>
+            <a href="/cantinaifrn.com/site-backend/views/pedido/pedidos.php">Pedidos</a>
         </nav>
     </header>
 

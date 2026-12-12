@@ -80,10 +80,10 @@ $pedidos  = $connect->query("
 <body>
     <header>
         <div class="logo">🥪 Cantina IFRN</div>
-        <nav>
-            <a href="../../../site-frontend/index.php">Início</a>
-            <a href="../produto/produtos.php">Cardápio</a>
-            <a href="pedidos.php" class="ativo">Pedidos</a>
+       <nav>
+            <a href="/cantinaifrn.com/site-frontend/index.php">Início</a>
+            <a href="/cantinaifrn.com/site-backend/views/produto/produtos.php">Cardápio</a>
+            <a href="/cantinaifrn.com/site-backend/views/pedido/pedidos.php">Pedidos</a>
         </nav>
     </header>
 
