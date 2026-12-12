@@ -143,8 +143,8 @@ $pedidos  = $connect->query("
                         <td><?= $row['quantidade'] ?></td>
                         <td>R$ <?= number_format($row['valor_total'], 2, ',', '.') ?></td>
                         <td>
-                            <a href="editar_pedido.php?id=<?= $row['id'] ?>" class="btn btn-edit">Editar</a>
-                            <a href="excluir_pedido.php?id=<?= $row['id'] ?>" class="btn btn-del" onclick="return confirm('Excluir este pedido?')">Excluir</a>
+                            <a href="editar-pedido.php?id=<?= $row['id'] ?>" class="btn btn-edit">Editar</a>
+                            <a href="excluir-pedido.php?id=<?= $row['id'] ?>" class="btn btn-del" onclick="return confirm('Excluir este pedido?')">Excluir</a>
                         </td>
                     </tr>
                 <?php endwhile; ?>

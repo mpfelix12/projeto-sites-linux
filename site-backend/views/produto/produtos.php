@@ -121,8 +121,8 @@ $produtos = $connect->query("SELECT * FROM Produto ORDER BY id ASC");
                         <td><?= htmlspecialchars($row['nome']) ?></td>
                         <td>R$ <?= number_format($row['valor_produto'], 2, ',', '.') ?></td>
                         <td>
-                            <a href="editar_produto.php?id=<?= $row['id'] ?>" class="btn btn-edit">Editar</a>
-                            <a href="excluir_produto.php?id=<?= $row['id'] ?>" class="btn btn-del" onclick="return confirm('Excluir este produto?')">Excluir</a>
+                            <a href="editar-produto.php?id=<?= $row['id'] ?>" class="btn btn-edit">Editar</a>
+                            <a href="excluir-produto.php?id=<?= $row['id'] ?>" class="btn btn-del" onclick="return confirm('Excluir este produto?')">Excluir</a>
                         </td>
                     </tr>
                 <?php endwhile; ?>
