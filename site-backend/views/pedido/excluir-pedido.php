@@ -2,7 +2,9 @@
 include '../../db.php';
 
 $id = $_GET['id'] ?? null;
-if (!$id || !is_numeric($id)) die("ID inválido");
+if (!$id || !is_numeric($id)) {
+    die("ID inválido");
+}
 
 /* Pedido é a tabela filha que pode sempre excluir */
 $stmt = $connect->prepare("DELETE FROM Pedido WHERE id=?");

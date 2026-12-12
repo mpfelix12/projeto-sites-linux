@@ -15,12 +15,12 @@ $stmt->execute();
 $result = $stmt->get_result()->fetch_assoc();
 
 if ($result['total'] > 0) {
-    // Produto em uso  NÃO exclui
+    /* Produto em uso: NÃO exclui */
     header("Location: produtos.php?erro=em_uso");
     exit;
 }
 
-/*  Não está em pedido  pode excluir */
+/* Não está em pedido: pode excluir */
 $stmt = $connect->prepare("DELETE FROM Produto WHERE id = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
