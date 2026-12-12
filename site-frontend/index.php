@@ -70,11 +70,11 @@
     <main class="container container-principal my-auto py-4">
         <div class="card shadow-sm p-4">
             <h1 class="titulo mb-3">
-                Cantina IFRN - Controle de Pedidos
+                Cantina IFRN - Lanchonete do IFRN
             </h1>
 
             <p class="text-muted mb-4">
-                Acompanhe os pedidos e lanches registrados no sistema da cantina.
+                Acompanhe os lanches registrados no cardapio da cantina.
             </p>
 
             <div class="table-responsive">
@@ -82,7 +82,7 @@
                     <thead>
                         <tr>
                             <th>ID</th>
-                            <th>Descrição do Pedido</th>
+                            <th>Descrição do Lanche</th>
                             <th>Item ID</th>
                             <th>Data do Pedido</th>
                             <th>Quantidade</th>
