@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->bind_param("isid", $produto_id, $data_pedido, $quantidade, $valor_total);
     $stmt->execute();
 
-    header("Location: pedidos.php?sucesso=1");
+    header("Location: /pedidos?sucesso=1");
     exit;
 }
 
@@ -80,10 +80,10 @@ $pedidos  = $connect->query("
 <body>
     <header>
         <div class="logo">🥪 Cantina IFRN</div>
-       <nav>
-            <a href="/cantinaifrn.com/site-frontend/index.php">Início</a>
-            <a href="/cantinaifrn.com/site-backend/views/produto/produtos.php">Cardápio</a>
-            <a href="/cantinaifrn.com/site-backend/views/pedido/pedidos.php">Pedidos</a>
+        <nav>
+            <a href="/">Início</a>
+            <a href="/cardapio">Cardápio</a>
+            <a href="/pedidos" class="ativo">Pedidos</a>
         </nav>
     </header>
 
@@ -143,8 +143,8 @@ $pedidos  = $connect->query("
                         <td><?= $row['quantidade'] ?></td>
                         <td>R$ <?= number_format($row['valor_total'], 2, ',', '.') ?></td>
                         <td>
-                            <a href="editar-pedido.php?id=<?= $row['id'] ?>" class="btn btn-edit">Editar</a>
-                            <a href="excluir-pedido.php?id=<?= $row['id'] ?>" class="btn btn-del" onclick="return confirm('Excluir este pedido?')">Excluir</a>
+                            <a href="/editar-pedido?id=<?= $row['id'] ?>" class="btn btn-edit">Editar</a>
+                            <a href="/excluir-pedido?id=<?= $row['id'] ?>" class="btn btn-del" onclick="return confirm('Excluir este pedido?')">Excluir</a>
                         </td>
                     </tr>
                 <?php endwhile; ?>

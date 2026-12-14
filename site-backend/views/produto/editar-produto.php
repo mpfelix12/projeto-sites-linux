@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->bind_param("sdi", $nome, $valor, $id);
     $stmt->execute();
 
-    header("Location: produtos.php");
+    header("Location: /cardapio");
     exit;
 }
 
@@ -150,9 +150,9 @@ if (!$produto) {
     <header>
         <div class="logo">🥪 Cantina IFRN</div>
         <nav>
-            <a href="../../../site-frontend/index.php">Início</a>
-            <a href="produtos.php">Cardápio</a>
-            <a href="../pedido/pedidos.php">Pedidos</a>
+            <a href="/">Início</a>
+            <a href="/cardapio">Cardápio</a>
+            <a href="/pedidos">Pedidos</a>
         </nav>
     </header>
 
@@ -175,7 +175,7 @@ if (!$produto) {
 
             <div class="acoes">
                 <button type="submit" class="btn btn-primary">Salvar Alterações</button>
-                <a href="produtos.php" class="btn btn-secondary">Cancelar</a>
+                <a href="/cardapio" class="btn btn-secondary">Cancelar</a>
             </div>
         </form>
     </div>

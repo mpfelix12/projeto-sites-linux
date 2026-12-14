@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->bind_param("sd", $nome, $valor);
     $stmt->execute();
 
-    header("Location: produtos.php?sucesso=1");
+    header("Location: /cardapio?sucesso=1");
     exit;
 }
 
@@ -74,9 +74,9 @@ $produtos = $connect->query("SELECT * FROM Produto ORDER BY id ASC");
     <header>
         <div class="logo">🥪 Cantina IFRN</div>
         <nav>
-            <a href="/cantinaifrn.com/site-frontend/index.php">Início</a>
-            <a href="/cantinaifrn.com/site-backend/views/produto/produtos.php">Cardápio</a>
-            <a href="/cantinaifrn.com/site-backend/views/pedido/pedidos.php">Pedidos</a>
+            <a href="/">Início</a>
+            <a href="/cardapio" class="ativo">Cardápio</a>
+            <a href="/pedidos">Pedidos</a>
         </nav>
     </header>
 
@@ -121,8 +121,8 @@ $produtos = $connect->query("SELECT * FROM Produto ORDER BY id ASC");
                         <td><?= htmlspecialchars($row['nome']) ?></td>
                         <td>R$ <?= number_format($row['valor_produto'], 2, ',', '.') ?></td>
                         <td>
-                            <a href="editar-produto.php?id=<?= $row['id'] ?>" class="btn btn-edit">Editar</a>
-                            <a href="excluir-produto.php?id=<?= $row['id'] ?>" class="btn btn-del" onclick="return confirm('Excluir este produto?')">Excluir</a>
+                            <a href="/editar-produto?id=<?= $row['id'] ?>" class="btn btn-edit">Editar</a>
+                            <a href="/excluir-produto?id=<?= $row['id'] ?>" class="btn btn-del" onclick="return confirm('Excluir este produto?')">Excluir</a>
                         </td>
                     </tr>
                 <?php endwhile; ?>

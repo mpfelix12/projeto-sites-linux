@@ -16,7 +16,7 @@ $result = $stmt->get_result()->fetch_assoc();
 
 if ($result['total'] > 0) {
     /* Produto em uso: NÃO exclui */
-    header("Location: produtos.php?erro=em_uso");
+    header("Location: /cardapio?erro=em_uso");
     exit;
 }
 
@@ -25,5 +25,5 @@ $stmt = $connect->prepare("DELETE FROM Produto WHERE id = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
 
-header("Location: produtos.php?excluido=1");
+header("Location: /cardapio?excluido=1");
 exit;

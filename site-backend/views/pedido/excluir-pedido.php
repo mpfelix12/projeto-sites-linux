@@ -11,5 +11,5 @@ $stmt = $connect->prepare("DELETE FROM Pedido WHERE id=?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
 
-header("Location: pedidos.php?excluido=1");
+header("Location: /pedidos?excluido=1");
 exit;

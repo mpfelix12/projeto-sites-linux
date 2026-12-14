@@ -60,9 +60,9 @@
             <a class="navbar-brand" href="#">🥪 Cantina IFRN</a>
 
             <div class="navbar-nav ms-auto">
-                <a class="nav-link active" href="#">Início</a>
-                <a class="nav-link" href="../site-backend/views/produto/produtos.php">Cardápio</a>
-                <a class="nav-link" href="../site-backend/views/pedido/pedidos.php">Pedidos</a>
+                <a class="nav-link active" href="/">Início</a>
+                <a class="nav-link" href="/cardapio">Cardápio</a>
+                <a class="nav-link" href="/pedidos">Pedidos</a>
             </div>
         </div>
     </nav>

@@ -1,0 +1,8 @@
+RewriteEngine On
+RewriteRule ^$ /site-frontend/index.php [L]
+RewriteRule ^cardapio/?$ /site-backend/views/produto/produtos.php [L]
+RewriteRule ^editar-produto/?$ /site-backend/views/produto/editar-produto.php [QSA,L]
+RewriteRule ^excluir-produto/?$ /site-backend/views/produto/excluir-produto.php [QSA,L]
+RewriteRule ^pedidos/?$ /site-backend/views/pedido/pedidos.php [L]
+RewriteRule ^editar-pedido/?$ /site-backend/views/pedido/editar-pedido.php [QSA,L]
+RewriteRule ^excluir-pedido/?$ /site-backend/views/pedido/excluir-pedido.php [QSA,L]
