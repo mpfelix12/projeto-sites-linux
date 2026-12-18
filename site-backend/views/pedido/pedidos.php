@@ -2,16 +2,17 @@
 include '../../db.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nome        = $POST['nome'] ?? 'cliente';
     $produto_id  = $_POST['produto_id'];
     $data_pedido = $_POST['data_pedido'];
     $quantidade  = $_POST['quantidade'];
     $valor_total = $_POST['valor_total'];
 
     $stmt = $connect->prepare("
-        INSERT INTO Pedido (produto_id, data_pedido, quantidade, valor_total)
+        INSERT INTO Pedido (nome, produto_id, data_pedido, quantidade, valor_total)
         VALUES (?, ?, ?, ?)
     ");
-    $stmt->bind_param("isid", $produto_id, $data_pedido, $quantidade, $valor_total);
+    $stmt->bind_param("sisid", $nome, $produto_id, $data_pedido, $quantidade, $valor_total);
     $stmt->execute();
 
     header("Location: /pedidos?sucesso=1");
