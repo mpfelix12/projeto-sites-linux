@@ -1,37 +1,39 @@
 <?php
 include '../../db.php';
 
-$id =$_GET['id'] ?? null;
-if (!$id \vert{}\vert{} !is_numeric($id)) {
+$id = $_GET['id'] ?? null;
+if (!$id || !is_numeric($id)) {
     die("ID inválido");
 }
 
-if (\$_SERVER['REQUEST_METHOD'] === 'POST') {
-    $produto_id  =$_POST['produto_id'];
-    $data_pedido =$_POST['data_pedido'];
-    $quantidade  =$_POST['quantidade'];
-    $valor_total =$_POST['valor_total'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $produto_id  = $_POST['produto_id'];
+    $data_pedido = $_POST['data_pedido'];
+    $quantidade  = $_POST['quantidade'];
+    $valor_total = $_POST['valor_total'];
 
-    $stmt =$connect->prepare("
+    $stmt = $connect->prepare("
         UPDATE Pedido
         SET produto_id=?, data_pedido=?, quantidade=?, valor_total=?
         WHERE id=?
     ");
-    \$stmt->bind_param("isidi", $produto_id,$data_pedido, $quantidade,$valor_total, $id);$stmt->execute();
+    $stmt->bind_param("isidi", $produto_id, $data_pedido, $quantidade, $valor_total, $id);
+    $stmt->execute();
 
     header("Location: /views/pedido/pedidos.php");
     exit;
 }
 
-$stmt =$connect->prepare("SELECT * FROM Pedido WHERE id=?");
-\$stmt->bind_param("i", $id);$stmt->execute();
-$pedido =$stmt->get_result()->fetch_assoc();
+$stmt = $connect->prepare("SELECT * FROM Pedido WHERE id=?");
+$stmt->bind_param("i", $id);
+$stmt->execute();
+$pedido = $stmt->get_result()->fetch_assoc();
 
-if (!\$pedido) {
+if (!$pedido) {
     die("Pedido não encontrado");
 }
 
-$produtos =$connect->query("SELECT * FROM Produto");
+$produtos = $connect->query("SELECT * FROM Produto");
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -235,11 +237,11 @@ $produtos =$connect->query("SELECT * FROM Produto");
             <div class="form-group">
                 <label for="produto_id">Produto</label>
                 <select id="produto_id" name="produto_id" required onchange="calcularTotal()">
-                    <?php while ($p =$produtos->fetch_assoc()): ?>
-                        <option value="<?= \$p['id'] ?>"
-                                data-preco="<?= \$p['valor_produto'] ?>"
-                                <?= $p['id'] ==$pedido['produto_id'] ? 'selected' : '' ?>>
-                            <?= htmlspecialchars(\$p['nome']) ?> (R$<?= number_format($p['valor_produto'], 2, ',', '.') ?>)
+                    <?php while ($p = $produtos->fetch_assoc()): ?>
+                        <option value="<?= $p['id'] ?>"
+                                data-preco="<?= $p['valor_produto'] ?>"
+                                <?= $p['id'] == $pedido['produto_id'] ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($p['nome']) ?> (R$ <?= number_format($p['valor_produto'], 2, ',', '.') ?>)
                         </option>
                     <?php endwhile; ?>
                 </select>
@@ -248,19 +250,19 @@ $produtos =$connect->query("SELECT * FROM Produto");
             <div class="form-group">
                 <label for="data_pedido">Data do Pedido</label>
                 <input type="date" id="data_pedido" name="data_pedido"
-                       value="<?= htmlspecialchars(\$pedido['data_pedido']) ?>" required>
+                       value="<?= htmlspecialchars($pedido['data_pedido']) ?>" required>
             </div>
 
             <div class="form-group">
                 <label for="quantidade">Quantidade</label>
                 <input type="number" id="quantidade" name="quantidade" min="1"
-                       value="<?= htmlspecialchars(\$pedido['quantidade']) ?>" required oninput="calcularTotal()">
+                       value="<?= htmlspecialchars($pedido['quantidade']) ?>" required oninput="calcularTotal()">
             </div>
 
             <div class="form-group">
-                <label for="valor_total">Valor Total (R\$)</label>
+                <label for="valor_total">Valor Total (R$)</label>
                 <input type="number" step="0.01" id="valor_total" name="valor_total"
-                       value="<?= htmlspecialchars(\$pedido['valor_total']) ?>" required>
+                       value="<?= htmlspecialchars($pedido['valor_total']) ?>" required>
             </div>
 
             <div class="acoes">
