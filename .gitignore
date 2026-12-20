@@ -1,0 +1,6 @@
+site-backend/db.php
+.htpasswd
+*.bak
+site-backend/db.php
+site-frontend/index.php.backup
+site-frontend/index.php.backup-debian
