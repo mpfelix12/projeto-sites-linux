@@ -16,72 +16,254 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $produtos = $connect->query("SELECT * FROM Produto ORDER BY id ASC");
 ?>
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cantina IFRN - Cardápio</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #eef0f8; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background-color: #0b0b0c;
+            color: #f3f4f6;
+            display: flex;
+            flex-direction: column;
+        }
         header {
-            background-color: #9b72f2; color: #fff; padding: 16px 10%;
-            display: flex; justify-content: space-between; align-items: center;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 60px;
+            border-bottom: 1px solid #222327;
+            background-color: #0b0b0c;
         }
-        header .logo { font-size: 1.4rem; font-weight: bold; display: flex; align-items: center; gap: 8px; }
-        header nav a { color: #fff; text-decoration: none; margin-left: 20px; font-size: 0.95rem; opacity: 0.9; }
-        header nav a:hover, header nav a.ativo { opacity: 1; font-weight: bold; text-decoration: underline; }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            font-style: italic;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+        .logo span {
+            color: #ffc107;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        nav a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        nav a:hover, nav a.ativo {
+            color: #ffc107;
+        }
+        .btn-top {
+            background: #ffc107;
+            color: #111827 !important;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 700 !important;
+        }
+        .btn-top:hover {
+            background: #ffca2c;
+        }
         .container {
-            max-width: 1000px; width: 92%; margin: 45px auto; background: #fff;
-            padding: 36px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); flex: 1;
+            max-width: 1100px;
+            width: 92%;
+            margin: 40px auto;
+            background: #141518;
+            padding: 36px;
+            border-radius: 14px;
+            border: 1px solid #26272c;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            flex: 1;
         }
-        h2 { color: #9b72f2; font-size: 1.8rem; margin-bottom: 6px; }
-        p.subtitulo { color: #666; font-size: 0.95rem; margin-bottom: 24px; }
+        .eyebrow {
+            color: #ffc107;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        h2 {
+            color: #ffffff;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        h2 em {
+            color: #ffc107;
+            font-style: italic;
+            font-weight: 600;
+        }
+        p.subtitulo {
+            color: #9ca3af;
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+        }
         .alert-erro {
-            background: #fde8ea; color: #b91c1c; padding: 12px 16px;
-            border-radius: 8px; margin-bottom: 20px; border: 1px solid #f8b4bc;
+            background: rgba(220, 53, 69, 0.15);
+            color: #f87171;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(220, 53, 69, 0.4);
+            font-size: 0.92rem;
         }
-        .card-form { background: #f8f9fc; padding: 22px; border-radius: 12px; border: 1px solid #e4e7f2; margin-bottom: 28px; }
-        .card-form h3 { color: #7c52d8; font-size: 1.15rem; margin-bottom: 16px; }
-        .grid-form { display: grid; grid-template-columns: 2fr 1fr auto; gap: 14px; align-items: end; }
-        label { display: block; font-weight: 600; margin-bottom: 6px; color: #444; font-size: 0.88rem; }
+        .card-form {
+            background: #1c1d22;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #2d2f36;
+            margin-bottom: 30px;
+        }
+        .card-form h3 {
+            color: #ffc107;
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .grid-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 14px;
+            align-items: end;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #d1d5db;
+            font-size: 0.85rem;
+        }
         input {
-            width: 100%; padding: 10px 12px; border: 1px solid #d5d9e8;
-            border-radius: 8px; font-size: 0.95rem; background: #fff;
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #353740;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: #0f1013;
+            color: #ffffff;
         }
-        input:focus { outline: none; border-color: #9b72f2; }
+        input:focus {
+            outline: none;
+            border-color: #ffc107;
+        }
         .btn {
-            padding: 10px 20px; border: none; border-radius: 8px; font-size: 0.9rem;
-            font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s ease, background 0.2s ease;
         }
-        .btn-primary { background-color: #9b72f2; color: #fff; }
-        .btn-primary:hover { background-color: #8458e4; }
-        .btn-edit { background-color: #f4b400; color: #222; padding: 6px 12px; font-size: 0.85rem; }
-        .btn-del { background-color: #e04f5f; color: #fff; padding: 6px 12px; font-size: 0.85rem; }
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th, td { padding: 12px 14px; border: 1px solid #e4e7f2; text-align: left; font-size: 0.95rem; }
-        th { background-color: #f8f9fc; color: #333; font-weight: 700; }
-        tr:hover { background-color: #fafafe; }
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+        .btn-primary {
+            background-color: #ffc107;
+            color: #111827;
+        }
+        .btn-primary:hover {
+            background-color: #ffca2c;
+        }
+        .btn-edit {
+            background-color: transparent;
+            color: #ffc107;
+            border: 1px solid #ffc107;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            margin-right: 6px;
+        }
+        .btn-edit:hover {
+            background-color: rgba(255, 193, 7, 0.15);
+        }
+        .btn-del {
+            background-color: #dc3545;
+            color: #ffffff;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+        }
+        .btn-del:hover {
+            background-color: #bb2d3b;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #26272c;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        th {
+            background-color: #1c1d22;
+            color: #ffc107;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+        tbody tr:hover {
+            background-color: #191a1f;
+        }
         footer {
-            background-color: #9b72f2; color: #fff; text-align: center;
-            padding: 14px; font-size: 0.88rem; margin-top: auto;
+            border-top: 1px solid #222327;
+            color: #6b7280;
+            text-align: center;
+            padding: 18px;
+            font-size: 0.85rem;
+            margin-top: auto;
         }
-        @media (max-width: 768px) { .grid-form { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 24px;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+            .container {
+                padding: 24px;
+            }
+            .grid-form {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
     <header>
-        <div class="logo">🥪 Cantina IFRN</div>
+        <a href="/" class="logo">Cantina <span>IFRN</span></a>
         <nav>
             <a href="/">Início</a>
             <a href="/views/produto/produtos.php" class="ativo">Cardápio</a>
             <a href="/views/pedido/pedidos.php">Pedidos</a>
+            <a href="/views/pedido/pedidos.php" class="btn-top">Gerenciar</a>
         </nav>
     </header>
 
     <div class="container">
-        <h2>Gerenciar Cardápio</h2>
+        <div class="eyebrow">Painel Administrativo</div>
+        <h2>Gerenciar <em>Cardápio</em></h2>
         <p class="subtitulo">Cadastre novos itens ou gerencie os lanches disponíveis na cantina.</p>
 
         <?php if (isset($_GET['erro']) && $_GET['erro'] === 'em_uso'): ?>
@@ -105,29 +287,31 @@ $produtos = $connect->query("SELECT * FROM Produto ORDER BY id ASC");
             </form>
         </div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nome</th>
-                    <th>Valor</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php while ($row = $produtos->fetch_assoc()): ?>
+        <div class="table-wrap">
+            <table>
+                <thead>
                     <tr>
-                        <td><?= $row['id'] ?></td>
-                        <td><?= htmlspecialchars($row['nome']) ?></td>
-                        <td>R$ <?= number_format($row['valor_produto'], 2, ',', '.') ?></td>
-                        <td>
-                            <a href="/views/produto/editar-produto.php?id=<?= $row['id'] ?>" class="btn btn-edit">Editar</a>
-                            <a href="/views/produto/excluir-produto.php?id=<?= $row['id'] ?>" class="btn btn-del" onclick="return confirm('Excluir este produto?')">Excluir</a>
-                        </td>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Valor</th>
+                        <th>Ações</th>
                     </tr>
-                <?php endwhile; ?>
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    <?php while ($row = $produtos->fetch_assoc()): ?>
+                        <tr>
+                            <td><?= $row['id'] ?></td>
+                            <td><?= htmlspecialchars($row['nome']) ?></td>
+                            <td>R$ <?= number_format($row['valor_produto'], 2, ',', '.') ?></td>
+                            <td>
+                                <a href="/views/produto/editar-produto.php?id=<?= $row['id'] ?>" class="btn btn-edit">Editar</a>
+                                <a href="/views/produto/excluir-produto.php?id=<?= $row['id'] ?>" class="btn btn-del" onclick="return confirm('Excluir este produto?')">Excluir</a>
+                            </td>
+                        </tr>
+                    <?php endwhile; ?>
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <footer>Cantina IFRN © 2026 - Sistema de Gestão de Lanches e Pedidos</footer>
