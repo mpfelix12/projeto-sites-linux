@@ -16,7 +16,7 @@
             background-color: #0b0b0c;
             background-image:
                 linear-gradient(90deg, rgba(11, 11, 12, 0.94) 0%, rgba(11, 11, 12, 0.75) 45%, rgba(11, 11, 12, 0.15) 100%),
-                url('img/fundo_cantina.jpg');
+                url('img/fundo-cantina.jpg');
             background-size: cover;
             background-position: center right;
             background-repeat: no-repeat;
