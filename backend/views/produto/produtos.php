@@ -76,7 +76,7 @@ $produtos = $connect->query("SELECT * FROM Produto ORDER BY id ASC");
         <nav>
             <a href="/">Início</a>
             <a href="/views/produto/produtos.php" class="ativo">Cardápio</a>
-            <a href="/pedidos">Pedidos</a>
+            <a href="/views/pedido/pedidos.php">Pedidos</a>
         </nav>
     </header>
 

@@ -162,7 +162,7 @@ $produtos = $connect->query("SELECT * FROM Produto");
         <nav>
             <a href="/">Início</a>
             <a href="/views/produto/produtos.php">Cardápio</a>
-            <a href="/pedidos">Pedidos</a>
+            <a href="/views/pedido/pedidos.php">Pedidos</a>
         </nav>
     </header>
 
@@ -204,7 +204,7 @@ $produtos = $connect->query("SELECT * FROM Produto");
 
             <div class="acoes">
                 <button type="submit" class="btn btn-primary">Salvar Alterações</button>
-                <a href="/pedidos" class="btn btn-secondary">Cancelar</a>
+                <a href="/views/pedido/pedidos.php" class="btn btn-secondary">Cancelar</a>
             </div>
         </form>
     </div>

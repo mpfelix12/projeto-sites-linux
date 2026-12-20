@@ -152,7 +152,7 @@ if (!$produto) {
         <nav>
             <a href="/">Início</a>
             <a href="/views/produto/produtos.php">Cardápio</a>
-            <a href="/pedidos">Pedidos</a>
+            <a href="/views/pedido/pedidos.php">Pedidos</a>
         </nav>
     </header>
 

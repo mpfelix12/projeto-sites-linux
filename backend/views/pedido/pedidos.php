@@ -83,7 +83,7 @@ $pedidos  = $connect->query("
         <nav>
             <a href="/">Início</a>
             <a href="/views/produto/produtos.php">Cardápio</a>
-            <a href="/pedidos" class="ativo">Pedidos</a>
+            <a href="/views/pedido/pedidos.php" class="ativo">Pedidos</a>
         </nav>
     </header>
 
