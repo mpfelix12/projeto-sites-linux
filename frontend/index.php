@@ -61,8 +61,8 @@
 
             <div class="navbar-nav ms-auto">
                 <a class="nav-link active" href="/">Início</a>
-                <a class="nav-link" href="#">Cardápio</a>
-                <a class="nav-link" href="#">Pedidos</a>
+                <a class="nav-link" href="http://cantinaifrn.backend.biz/views/produto/produtos.php">Cardápio</a>
+                <a class="nav-link" href="http://cantinaifrn.backend.biz/views/pedido/pedidos.php">Pedidos</a>
             </div>
         </div>
     </nav>
