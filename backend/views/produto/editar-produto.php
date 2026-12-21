@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->bind_param("sdi", $nome, $valor, $id);
     $stmt->execute();
 
-    header("Location: /views/produto/produtos.php");
+    header("Location: /admin/views/produto/produtos.php");
     exit;
 }
 
@@ -213,9 +213,9 @@ if (!$produto) {
         <a href="/" class="logo">Cantina <span>IFRN</span></a>
         <nav>
             <a href="/">Início</a>
-            <a href="/views/produto/produtos.php" class="ativo">Cardápio</a>
-            <a href="/views/pedido/pedidos.php">Pedidos</a>
-            <a href="/views/pedido/pedidos.php" class="btn-top">Gerenciar</a>
+            <a href="/admin/views/produto/produtos.php" class="ativo">Cardápio</a>
+            <a href="/admin/views/pedido/pedidos.php">Pedidos</a>
+            <a href="/admin/views/pedido/pedidos.php" class="btn-top">Gerenciar</a>
         </nav>
     </header>
 
@@ -239,7 +239,7 @@ if (!$produto) {
 
             <div class="acoes">
                 <button type="submit" class="btn btn-primary">Salvar Alterações</button>
-                <a href="/views/produto/produtos.php" class="btn btn-secondary">Cancelar</a>
+                <a href="/admin/views/produto/produtos.php" class="btn btn-secondary">Cancelar</a>
             </div>
         </form>
     </div>

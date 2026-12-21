@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->bind_param("isidi", $produto_id, $data_pedido, $quantidade, $valor_total, $id);
     $stmt->execute();
 
-    header("Location: /views/pedido/pedidos.php");
+    header("Location: /admin/views/pedido/pedidos.php");
     exit;
 }
 
@@ -222,9 +222,9 @@ $produtos = $connect->query("SELECT * FROM Produto");
         <a href="/" class="logo">Cantina <span>IFRN</span></a>
         <nav>
             <a href="/">Início</a>
-            <a href="/views/produto/produtos.php">Cardápio</a>
-            <a href="/views/pedido/pedidos.php" class="ativo">Pedidos</a>
-            <a href="/views/pedido/pedidos.php" class="btn-top">Gerenciar</a>
+            <a href="/admin/views/produto/produtos.php">Cardápio</a>
+            <a href="/admin/views/pedido/pedidos.php" class="ativo">Pedidos</a>
+            <a href="/admin/views/pedido/pedidos.php" class="btn-top">Gerenciar</a>
         </nav>
     </header>
 
@@ -267,7 +267,7 @@ $produtos = $connect->query("SELECT * FROM Produto");
 
             <div class="acoes">
                 <button type="submit" class="btn btn-primary">Salvar Alterações</button>
-                <a href="/views/pedido/pedidos.php" class="btn btn-secondary">Cancelar</a>
+                <a href="/admin/views/pedido/pedidos.php" class="btn btn-secondary">Cancelar</a>
             </div>
         </form>
     </div>
