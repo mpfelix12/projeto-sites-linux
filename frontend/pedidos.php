@@ -58,22 +58,30 @@
             </thead>
             <tbody>
                 <?php
-                $result = mysqli_query($connect, "SELECT * FROM Pedidos ORDER BY id ASC");
-                if ($result && mysqli_num_rows($result) > 0) {
-                    while ($row = mysqli_fetch_assoc($result)) {
-                        echo "<tr>";
-                        echo "<td>" . htmlspecialchars($row['id']) . "</td>";
-                        echo "<td>" . htmlspecialchars($row['descricao'] ?? $row['descricao_lanche'] ?? '') . "</td>";
-                        echo "<td>" . htmlspecialchars($row['item_id'] ?? '') . "</td>";
-                        echo "<td>" . htmlspecialchars($row['data_pedido'] ?? '') . "</td>";
-                        echo "<td>" . htmlspecialchars($row['quantidade'] ?? '') . "</td>";
-                        echo "<td>R$ " . number_format((float)($row['valor_total'] ?? 0), 2, ',', '.') . "</td>";
-                        echo "</tr>";
-                    }
-                } else {
-                    echo "<tr><td colspan='6'>Nenhum pedido registrado.</td></tr>";
-                }
+                $result = $connect->query("
+                    SELECT Pedido.id, Produto.nome AS produto_nome, Pedido.produto_id,
+                           Pedido.data_pedido, Pedido.quantidade, Pedido.valor_total
+                    FROM Pedido
+                    LEFT JOIN Produto ON Pedido.produto_id = Produto.id
+                    ORDER BY Pedido.id ASC
+                ");
+                if ($result && $result->num_rows > 0):
+                    while ($row = $result->fetch_assoc()):
                 ?>
+                        <tr>
+                            <td><?= $row['id'] ?></td>
+                            <td><?= htmlspecialchars($row['produto_nome'] ?? 'Item #' . $row['produto_id']) ?></td>
+                            <td><?= $row['produto_id'] ?></td>
+                            <td><?= htmlspecialchars($row['data_pedido']) ?></td>
+                            <td><?= $row['quantidade'] ?></td>
+                            <td>R$ <?= number_format((float)$row['valor_total'], 2, ',', '.') ?></td>
+                        </tr>
+                <?php
+                    endwhile;
+                else:
+                ?>
+                    <tr><td colspan="6">Nenhum pedido registrado.</td></tr>
+                <?php endif; ?>
             </tbody>
         </table>
     </main>

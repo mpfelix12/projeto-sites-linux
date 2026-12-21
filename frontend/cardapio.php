@@ -55,19 +55,21 @@
             </thead>
             <tbody>
                 <?php
-                $result = mysqli_query($connect, "SELECT * FROM Produtos ORDER BY id ASC");
-                if ($result && mysqli_num_rows($result) > 0) {
-                    while ($row = mysqli_fetch_assoc($result)) {
-                        echo "<tr>";
-                        echo "<td>" . htmlspecialchars($row['id']) . "</td>";
-                        echo "<td>" . htmlspecialchars($row['descricao'] ?? $row['nome'] ?? '') . "</td>";
-                        echo "<td>R$ " . number_format((float)($row['preco'] ?? $row['valor'] ?? 0), 2, ',', '.') . "</td>";
-                        echo "</tr>";
-                    }
-                } else {
-                    echo "<tr><td colspan='3'>Nenhum produto cadastrado no momento.</td></tr>";
-                }
+                $result = $connect->query("SELECT id, nome, valor_produto FROM Produto ORDER BY id ASC");
+                if ($result && $result->num_rows > 0):
+                    while ($row = $result->fetch_assoc()):
                 ?>
+                        <tr>
+                            <td><?= $row['id'] ?></td>
+                            <td><?= htmlspecialchars($row['nome']) ?></td>
+                            <td>R$ <?= number_format((float)$row['valor_produto'], 2, ',', '.') ?></td>
+                        </tr>
+                <?php
+                    endwhile;
+                else:
+                ?>
+                    <tr><td colspan="3">Nenhum produto cadastrado no momento.</td></tr>
+                <?php endif; ?>
             </tbody>
         </table>
     </main>
