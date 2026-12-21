@@ -1,0 +1,4 @@
+RewriteEngine On
+RewriteRule ^inicio/?$ index.php [L]
+RewriteRule ^cardapio/?$ cardapio.php [L]
+RewriteRule ^pedidos/?$ pedidos.php [L]
